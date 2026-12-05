@@ -1,3 +1,8 @@
+## 0.2.6
+
+- Pins the add-on build to Printbuddy commit `9ed31e3b82cfeae571d8b90bac04aaed5523ac36`.
+- Publishes the selected Printbuddy source revision for Home Assistant.
+
 ## 0.2.5
 
 - Pins the add-on build to Printbuddy commit `7818c9ca8f8b633d9c7014ade22339cefbaa7bdb`.
