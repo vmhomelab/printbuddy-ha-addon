@@ -1,3 +1,7 @@
+## 0.2.7
+
+- Fixes the 0.2.6 image build failing in the Home Assistant ingress patch step ("No change made to frontend/src/main.tsx"): the patch no longer depends on the exact `import ./i18n` line, and the WebSocket patch tolerates the new token parameter.
+
 ## 0.2.6
 
 - Pins the add-on build to Printbuddy commit `9ed31e3b82cfeae571d8b90bac04aaed5523ac36`.
