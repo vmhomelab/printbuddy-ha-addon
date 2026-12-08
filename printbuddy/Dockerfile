@@ -310,11 +310,11 @@ for (const attr of ['src', 'href'] as const) {
 `);
 
 edit('frontend/vite.config.ts', (s) => s.replace('export default defineConfig({\n', "export default defineConfig({\n  base: './',\n"));
-edit('frontend/src/main.tsx', (s) => s.replace("import './i18n' // Initialize i18n\n", "import './i18n' // Initialize i18n\nimport './ha-ingress'\n"));
+edit('frontend/src/main.tsx', (s) => `import './ha-ingress'\n${s}`);
 edit('frontend/src/api/client.ts', (s) => s.replace("const API_BASE = '/api/v1';", "const INGRESS_BASE = window.location.pathname.match(/^(.*\\/api\\/hassio_ingress\\/[^/]+)(?:\\/|$)/)?.[1] ?? '';\nconst API_BASE = `${INGRESS_BASE}/api/v1`;"));
 edit('frontend/src/hooks/useWebSocket.ts', (s) => s.replace(
-  "    const wsUrl = `${protocol}//${window.location.host}/api/v1/ws`;",
-  "    const ingressBase = window.location.pathname.match(/^(.*\\/api\\/hassio_ingress\\/[^/]+)(?:\\/|$)/)?.[1] ?? '';\n    const wsUrl = `${protocol}//${window.location.host}${ingressBase}/api/v1/ws`;"
+  /(const wsUrl = `\$\{protocol\}\/\/\$\{window\.location\.host\})(\/api\/v1\/ws)/,
+  "const ingressBase = window.location.pathname.match(/^(.*\\/api\\/hassio_ingress\\/[^/]+)(?:\\/|$)/)?.[1] ?? '';\n    $1${ingressBase}$2"
 ));
 edit('frontend/index.html', (s) => s.replace('    <script src="/sw-register.js"></script>\n', ''));
 edit('backend/app/main.py', (s) => s.replace(
@@ -358,7 +358,7 @@ LABEL \
     io.hass.name="Printbuddy" \
     io.hass.description="Self-hosted 3D printer management for Bambu Lab, Klipper/Moonraker, and PrusaLink printers" \
     io.hass.type="addon" \
-    io.hass.version="0.2.6" \
+    io.hass.version="0.2.7" \
     maintainer="Marko Buculovic <info@vmhomelab.de>" \
     org.opencontainers.image.title="Printbuddy Home Assistant Add-on" \
     org.opencontainers.image.description="Home Assistant add-on wrapper for Printbuddy" \
