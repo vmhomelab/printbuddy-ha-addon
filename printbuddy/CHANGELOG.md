@@ -1,3 +1,7 @@
+## 0.2.8
+
+- Fixes the image build failing at `COPY /src/gcode_viewer`: the directory no longer exists in the pinned Printbuddy source, so it is no longer copied.
+
 ## 0.2.7
 
 - Fixes the 0.2.6 image build failing in the Home Assistant ingress patch step ("No change made to frontend/src/main.tsx"): the patch no longer depends on the exact `import ./i18n` line, and the WebSocket patch tolerates the new token parameter.

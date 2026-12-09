@@ -358,7 +358,7 @@ LABEL \
     io.hass.name="Printbuddy" \
     io.hass.description="Self-hosted 3D printer management for Bambu Lab, Klipper/Moonraker, and PrusaLink printers" \
     io.hass.type="addon" \
-    io.hass.version="0.2.7" \
+    io.hass.version="0.2.8" \
     maintainer="Marko Buculovic <info@vmhomelab.de>" \
     org.opencontainers.image.title="Printbuddy Home Assistant Add-on" \
     org.opencontainers.image.description="Home Assistant add-on wrapper for Printbuddy" \
@@ -428,7 +428,6 @@ RUN printf 'numpy<2\n' > /tmp/old-cpu-constraints.txt \
 
 COPY --from=printbuddy-src /src/backend ./backend
 COPY --from=printbuddy-src /src/static ./static
-COPY --from=printbuddy-src /src/gcode_viewer ./gcode_viewer
 COPY --from=printbuddy-src /src/deploy/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 COPY rootfs/run.sh /run.sh
 
