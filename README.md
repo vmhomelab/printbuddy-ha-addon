@@ -41,7 +41,7 @@ Printbuddy is a self-hosted 3D printer management app for Bambu Lab, Klipper and
 - Persistent data is stored under the add-on `/data` volume:
   - `/data/printbuddy` for Printbuddy data/database/archive
   - `/data/logs` for logs
-- The Docker build currently tracks the Printbuddy `dev` branch through `printbuddy/build.yaml` so Marko can test the current feature set first. After approval, change `PRINTBUDDY_REF` to a release tag or `main`.
+- The Docker build currently tracks the Printbuddy `dev` branch through the `PRINTBUDDY_REF` argument in `printbuddy/Dockerfile` so Marko can test the current feature set first. After approval, change `PRINTBUDDY_REF` to a release tag or `main`.
 
 ## Exposed compatibility ports
 

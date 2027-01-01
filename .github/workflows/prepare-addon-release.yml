@@ -190,7 +190,6 @@ jobs:
           changelog_text = os.environ.get("CHANGELOG_TEXT", "").strip()
 
           config_path = Path("printbuddy/config.yaml")
-          build_path = Path("printbuddy/build.yaml")
           dockerfile_path = Path("printbuddy/Dockerfile")
           changelog_path = Path("printbuddy/CHANGELOG.md")
 
@@ -210,10 +209,6 @@ jobs:
 
           config["version"] = version
           config_path.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
-
-          build = yaml.safe_load(build_path.read_text())
-          build.setdefault("args", {})["PRINTBUDDY_REF"] = sha
-          build_path.write_text(yaml.safe_dump(build, sort_keys=False), encoding="utf-8")
 
           dockerfile = dockerfile_path.read_text(encoding="utf-8")
           dockerfile = re.sub(r"ARG PRINTBUDDY_REF=[0-9a-fA-F]{40}", f"ARG PRINTBUDDY_REF={sha}", dockerfile)
@@ -249,12 +244,11 @@ jobs:
 
           repo = yaml.safe_load(Path('repository.yaml').read_text())
           config = yaml.safe_load(Path('printbuddy/config.yaml').read_text())
-          build = yaml.safe_load(Path('printbuddy/build.yaml').read_text())
           dockerfile = Path('printbuddy/Dockerfile').read_text()
           changelog = Path('printbuddy/CHANGELOG.md').read_text()
 
           version = str(config['version'])
-          ref = str(build['args']['PRINTBUDDY_REF'])
+          ref = re.search(r'^ARG PRINTBUDDY_REF=([0-9a-f]{40})$', dockerfile, re.M).group(1)
           assert repo['name']
           assert config['slug'] == 'printbuddy'
           assert config['ingress'] is True
@@ -288,7 +282,7 @@ jobs:
           )"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add printbuddy/config.yaml printbuddy/build.yaml printbuddy/Dockerfile printbuddy/CHANGELOG.md
+          git add printbuddy/config.yaml printbuddy/Dockerfile printbuddy/CHANGELOG.md
           git commit -m "Release Printbuddy addon ${version}"
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -317,11 +311,7 @@ jobs:
           print(yaml.safe_load(open('printbuddy/config.yaml'))['version'])
           PY
           )"
-          ref="$(python3 - <<'PY'
-          import yaml
-          print(yaml.safe_load(open('printbuddy/build.yaml'))['args']['PRINTBUDDY_REF'])
-          PY
-          )"
+          ref="$(awk -F= '/^ARG PRINTBUDDY_REF=/ {print $2; exit}' printbuddy/Dockerfile)"
           {
             echo "## Printbuddy add-on release prepared"
             echo "- Add-on version: ${version}"

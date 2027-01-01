@@ -1,3 +1,7 @@
+## 0.2.9
+
+- Fixes the add-on failing to install on current Home Assistant (Supervisor: "Error parsing build config ... build_from"): the deprecated `build.yaml` is removed; the base image and pinned Printbuddy commit now live only in the Dockerfile.
+
 ## 0.2.8
 
 - Fixes the image build failing at `COPY /src/gcode_viewer`: the directory no longer exists in the pinned Printbuddy source, so it is no longer copied.

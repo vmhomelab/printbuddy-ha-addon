@@ -1,8 +1,8 @@
 name: Watch Printbuddy releases
 
 # Detects a new (non-prerelease) Printbuddy release and triggers
-# prepare-addon-release.yml, which pins the release commit in Dockerfile and
-# build.yaml, bumps the add-on version and writes the changelog entry.
+# prepare-addon-release.yml, which pins the release commit in the
+# Dockerfile, bumps the add-on version and writes the changelog entry.
 
 on:
   schedule:
@@ -54,7 +54,7 @@ jobs:
             exit 1
           fi
 
-          current="$(awk '/PRINTBUDDY_REF:/ {print $2}' printbuddy/build.yaml)"
+          current="$(awk -F= '/^ARG PRINTBUDDY_REF=/ {print $2; exit}' printbuddy/Dockerfile)"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           if [[ "$sha" == "$current" ]]; then
